@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output (will be deployed via Actions, not committed)
+site/
+
+# Scratch & temp files
+scratch/
+*.xlsx
+*.mp4
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+*.swp

@@ -1,0 +1,450 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&f[]=clash-display@200,300,400,500,600,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Fragment+Mono&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;600;700;800;900&display=swap');
+@import './kanit.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Option 1: Metallic Liquid Silver Theme (Default Grey/Silver) */
+  --bg-primary: #0A0A0C;
+  --bg-secondary: rgba(20, 20, 24, 0.7);
+  --bg-card: #121216;
+  --text-primary: #F8FAFC;
+  --text-muted: #94A3B8;
+  --accent-purple: #334155;
+  --accent-violet: #F1F5F9; /* Off-White/Silver */
+  --accent-magenta: #CBD5E1; /* Silver Slate */
+  --accent-cyan: #38BDF8; /* Subtle Sky Cyan */
+  --accent-orange: #6366F1; /* Subtle Indigo */
+  --card-border: rgba(255, 255, 255, 0.08);
+  --selection-bg: #F8FAFC;
+  --selection-text: #0A0A0C;
+  --glow-opacity: 0.08;
+  --accent-shadow-color: rgba(255, 255, 255, 0.15);
+  --profile-shadow: 0 30px 90px rgba(255, 255, 255, 0.1);
+}
+
+[data-theme='cyberpunk'] {
+  /* Option 2: Cyberpunk Volt Acid Theme */
+  --bg-primary: #040608;
+  --bg-secondary: rgba(10, 15, 20, 0.7);
+  --bg-card: #080C10;
+  --text-primary: #E2F8EC;
+  --text-muted: #8AA496;
+  --accent-purple: #008F4C;
+  --accent-violet: #39FF14; /* Volt Green */
+  --accent-magenta: #00E5FF; /* Electric Cyan */
+  --accent-cyan: #FFD600; /* Cyber Yellow */
+  --accent-orange: #FF3D00; /* Neon Orange-Red */
+  --card-border: rgba(0, 255, 136, 0.08);
+  --selection-bg: #39FF14;
+  --selection-text: #040608;
+  --glow-opacity: 0.15;
+  --accent-shadow-color: rgba(0, 229, 255, 0.35);
+  --profile-shadow: 0 30px 90px rgba(57, 255, 20, 0.3);
+}
+
+[data-theme='purple'] {
+  /* Option 3: Nebula Purple Energy Theme */
+  --bg-primary: #07070A;
+  --bg-secondary: rgba(12, 12, 18, 0.7);
+  --bg-card: #0C0C0C;
+  --text-primary: #F7F2FF;
+  --text-muted: #B8AAC8;
+  --accent-purple: #7621B0;
+  --accent-violet: #8B3DFF;
+  --accent-magenta: #F04DFF;
+  --accent-cyan: #36F1FF;
+  --accent-orange: #BE4C00;
+  --card-border: rgba(215, 226, 234, 0.08);
+  --selection-bg: #B574FF;
+  --selection-text: #07070A;
+  --glow-opacity: 0.12;
+  --accent-shadow-color: rgba(181, 1, 167, 0.35);
+  --profile-shadow: 0 30px 90px rgba(118, 33, 176, 0.3);
+}
+
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--bg-primary);
+  font-family: 'Satoshi', sans-serif;
+  color: var(--text-primary);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+#root {
+  min-height: 100%;
+  font-family: 'Satoshi', sans-serif;
+  color: var(--text-primary);
+  transition: color 0.4s ease;
+}
+
+/* Lenis Smooth Scroll Configuration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+body {
+  overflow-x: clip;
+  background-color: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Fonts Classes */
+.font-display {
+  font-family: 'Clash Display', sans-serif;
+}
+
+.font-body {
+  font-family: 'Satoshi', sans-serif;
+}
+
+/* 3D Perspective Utilities */
+.perspective-3d {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Technical Ambient Grid Background Overlay */
+.grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, var(--card-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--card-border) 1px, transparent 1px);
+  mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 85%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 85%);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+/* Cursor-following Card Glow Mechanic */
+.glow-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    300px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    var(--accent-violet),
+    transparent 80%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glow-card:hover::before {
+  opacity: var(--glow-opacity);
+}
+
+.glow-card-cyan::before {
+  background: radial-gradient(
+    300px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    var(--accent-cyan),
+    transparent 80%
+  );
+}
+
+.glow-card-magenta::before {
+  background: radial-gradient(
+    300px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    var(--accent-magenta),
+    transparent 80%
+  );
+}
+
+/* Typographic Text Gradients */
+.hero-heading {
+  background: linear-gradient(180deg, var(--text-muted) 0%, var(--text-primary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.gradient-word {
+  background: linear-gradient(123deg, var(--accent-violet) 7%, var(--accent-magenta) 37%, var(--accent-purple) 72%, var(--accent-orange) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.cyan-magenta-gradient {
+  background: linear-gradient(90deg, var(--accent-cyan) 0%, var(--accent-magenta) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Hide scrollbars but keep functionality */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Glassmorphism utility card */
+.glass-panel {
+  background: var(--bg-secondary);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+/* Layout Specific Custom CSS */
+
+/* --- Swiss Minimalist Style Utilities --- */
+[data-layout='minimal'] {
+  --font-display: 'Clash Display', sans-serif;
+  --font-body: 'Satoshi', sans-serif;
+}
+
+.outline-text {
+  -webkit-text-stroke: 1px var(--text-primary);
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Subtle Film Grain Noise Overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(var(--text-muted) 0.5px, transparent 0);
+  background-size: 8px 8px;
+  pointer-events: none;
+  z-index: 99;
+  opacity: 0.15;
+}
+
+/* --- Cyber HUD Dashboard Utilities --- */
+.cyber-scanline {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    var(--accent-magenta) 50%,
+    var(--accent-magenta)
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.015;
+}
+
+/* Flickering grid lines */
+@keyframes cyber-pulse {
+  0%, 100% { opacity: 0.12; }
+  50% { opacity: 0.22; }
+}
+
+.cyber-grid-overlay {
+  position: fixed;
+  inset: 0;
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, var(--card-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--card-border) 1px, transparent 1px);
+  pointer-events: none;
+  z-index: -5;
+  animation: cyber-pulse 8s infinite ease-in-out;
+}
+
+.hud-panel {
+  border: 1px solid var(--card-border);
+  background: var(--bg-secondary);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.02), inset 0 0 15px rgba(240, 77, 255, 0.02);
+}
+
+.hud-terminal-log {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* HUD corners */
+.hud-corner {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-color: var(--accent-cyan);
+  border-style: solid;
+  pointer-events: none;
+}
+.hud-corner-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.hud-corner-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+.hud-corner-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+.hud-corner-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+/* =============================================
+   3D IMMERSIVE ADDITIONS
+   ============================================= */
+
+/* Floating blob keyframe for depth layers */
+@keyframes float-blob-a {
+  0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
+  33%       { transform: translateY(-18px) translateX(8px) scale(1.04); }
+  66%       { transform: translateY(10px) translateX(-10px) scale(0.97); }
+}
+
+@keyframes float-blob-b {
+  0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
+  40%       { transform: translateY(14px) translateX(-12px) scale(1.05); }
+  70%       { transform: translateY(-8px) translateX(6px) scale(0.96); }
+}
+
+@keyframes float-blob-c {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50%       { transform: translateY(-20px) scale(1.06); }
+}
+
+/* 3D Swiss editorial depth blob animation */
+.depth-blob-a { animation: float-blob-a 12s ease-in-out infinite; }
+.depth-blob-b { animation: float-blob-b 15s ease-in-out infinite; }
+.depth-blob-c { animation: float-blob-c 10s ease-in-out infinite; }
+
+/* Glowing border pulse for cyber HUD */
+@keyframes hud-glow-pulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(54, 241, 255, 0.1), inset 0 0 6px rgba(240, 77, 255, 0.05); }
+  50%       { box-shadow: 0 0 18px rgba(54, 241, 255, 0.2), inset 0 0 12px rgba(240, 77, 255, 0.08); }
+}
+
+.hud-panel-glow {
+  animation: hud-glow-pulse 4s ease-in-out infinite;
+}
+
+/* 3D Scene perspective wrapper used in Swiss view */
+.scene-3d {
+  perspective: 1200px;
+  perspective-origin: 50% 40%;
+  transform-style: preserve-3d;
+}
+
+/* Orb particle canvas z-layering */
+canvas.immersive-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Depth ring around profile photo in hero */
+@keyframes depth-ring-rotate {
+  from { transform: perspective(600px) rotateY(0deg) rotateX(5deg); }
+  to   { transform: perspective(600px) rotateY(360deg) rotateX(5deg); }
+}
+
+/* Kinetic stat counter hover lift */
+.stat-counter {
+  transition: transform 0.25s ease, color 0.25s ease;
+  transform-origin: bottom center;
+}
+.stat-counter:hover {
+  transform: translateY(-4px) scale(1.06);
+  color: var(--accent-cyan);
+}
+
+/* 3D card entrance — used on Swiss service cards */
+@keyframes card-rise-3d {
+  from {
+    opacity: 0;
+    transform: perspective(800px) rotateX(-20deg) translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(800px) rotateX(0deg) translateY(0px);
+  }
+}
+
+/* Editorial project row glowing underline */
+.editorial-row-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-magenta), transparent);
+  opacity: 0.6;
+}
+
+/* Animated skill bar fill */
+@keyframes skill-fill {
+  from { width: 0%; }
+}
+
+.skill-bar-fill {
+  animation: skill-fill 1s ease-out forwards;
+}
+
+/* Terminal cursor blink */
+@keyframes terminal-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.terminal-cursor::after {
+  content: '_';
+  animation: terminal-blink 1s step-end infinite;
+  color: var(--accent-cyan);
+}

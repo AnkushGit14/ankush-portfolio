@@ -1,0 +1,12 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="128" height="128" rx="30" fill="#05060A"/>
+  <rect x="1" y="1" width="126" height="126" rx="29" stroke="url(#border)" stroke-width="2"/>
+  <path d="M20 96L57.5 27H70.5L108 96H88.7L82.2 82.4H46.3L39.8 96H20ZM53.1 66.7H75.1L64.2 42.2L53.1 66.7Z" fill="url(#a)"/>
+  <path d="M82.5 31H101.5V78.6C101.5 90.6 94.8 98.4 82.6 98.4C75.9 98.4 70.1 96 65.7 91.6L75 78.8C77 81.4 79.3 82.8 81.8 82.8C84.5 82.8 86.2 81 86.2 77.4V31H82.5Z" fill="url(#j)"/>
+  <path d="M17 101C45 84 80 83 112 100" stroke="#8B3DFF" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+  <defs>
+    <linearGradient id="border" x1="0" y1="0" x2="128" y2="128"><stop stop-color="#E8D7FF"/><stop offset=".35" stop-color="#9B4DFF"/><stop offset=".72" stop-color="#32F1FF"/><stop offset="1" stop-color="#F14DFF"/></linearGradient>
+    <linearGradient id="a" x1="21" y1="28" x2="107" y2="96"><stop stop-color="#F2E8FF"/><stop offset=".45" stop-color="#B574FF"/><stop offset="1" stop-color="#7A39FF"/></linearGradient>
+    <linearGradient id="j" x1="66" y1="31" x2="103" y2="98"><stop stop-color="#34F3FF"/><stop offset=".55" stop-color="#B86CFF"/><stop offset="1" stop-color="#FF4DDF"/></linearGradient>
+  </defs>
+</svg>
