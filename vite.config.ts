@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  base: '/ankush-portfolio/',
+  base: './',
   build: {
     outDir: 'site',
     emptyOutDir: true
